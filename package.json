@@ -1,0 +1,16 @@
+{
+  "name": "prediction-market",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "setup": "bash setup.sh",
+    "deploy": "bash deploy.sh",
+    "start": "bash start.sh",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "build:contracts": "cd packages/contracts && cargo build --release --target wasm32-unknown-unknown",
+    "export-abi": "cd packages/contracts && cargo run --target aarch64-apple-darwin --features export-abi"
+  }
+}

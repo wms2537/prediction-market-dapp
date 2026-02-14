@@ -1,0 +1,69 @@
+"""
+Prediction market entity
+"""
+type Market @entity {
+  id: ID! # market_id as string
+  targetPrice: BigInt!
+  expiry: BigInt!
+  upPool: BigInt!
+  downPool: BigInt!
+  betCount: BigInt!
+  resolved: Boolean!
+  outcomeIsUp: Boolean
+  finalPrice: BigInt
+  createdAt: BigInt!
+  createdTx: Bytes!
+  bets: [Bet!]! @derivedFrom(field: "market")
+}
+
+"""
+Individual bet entity
+"""
+type Bet @entity(immutable: true) {
+  id: Bytes! # tx hash + log index
+  market: Market!
+  bettor: User!
+  isUp: Boolean!
+  amount: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+User entity for leaderboard
+"""
+type User @entity {
+  id: Bytes! # address
+  totalWinnings: BigInt!
+  totalBets: BigInt!
+  marketsWon: BigInt!
+  bets: [Bet!]! @derivedFrom(field: "bettor")
+  claims: [Claim!]! @derivedFrom(field: "user")
+}
+
+"""
+Winnings claim entity (immutable)
+"""
+type Claim @entity(immutable: true) {
+  id: Bytes! # tx hash + log index
+  market: Market!
+  user: User!
+  amount: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}
+
+"""
+Market resolution event (immutable)
+"""
+type Resolution @entity(immutable: true) {
+  id: Bytes! # tx hash + log index
+  market: Market!
+  outcomeIsUp: Boolean!
+  finalPrice: BigInt!
+  blockNumber: BigInt!
+  blockTimestamp: BigInt!
+  transactionHash: Bytes!
+}

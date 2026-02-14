@@ -1,0 +1,43 @@
+[
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "market_id", "type": "uint256" },
+      { "indexed": false, "name": "target_price", "type": "uint256" },
+      { "indexed": false, "name": "expiry", "type": "uint256" }
+    ],
+    "name": "MarketCreated",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "market_id", "type": "uint256" },
+      { "indexed": true, "name": "bettor", "type": "address" },
+      { "indexed": false, "name": "is_up", "type": "bool" },
+      { "indexed": false, "name": "amount", "type": "uint256" }
+    ],
+    "name": "BetPlaced",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "market_id", "type": "uint256" },
+      { "indexed": false, "name": "outcome_is_up", "type": "bool" },
+      { "indexed": false, "name": "final_price", "type": "uint256" }
+    ],
+    "name": "MarketResolved",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      { "indexed": true, "name": "market_id", "type": "uint256" },
+      { "indexed": true, "name": "bettor", "type": "address" },
+      { "indexed": false, "name": "amount", "type": "uint256" }
+    ],
+    "name": "WinningsClaimed",
+    "type": "event"
+  }
+]
